@@ -1,0 +1,58 @@
+<html>
+  <head> 
+    <title>Anagram Checker App</title>
+    <style>
+      *{text-align:center; font-size:40px; font-family:calibri; margin:auto;}
+      body{background-color:linen;}
+    </style>
+  </head>
+
+  <body>  
+   <br>
+   <h1>Anagram Checker App</h1>
+   <br>
+    
+   <form onsubmit="check(event)">
+      <input type="text" id="str1" placeholder="Enter first string">
+      <br><br>
+      <input type="text" id="str2" placeholder="Enter second string">  
+      <br><br>  
+      <input type="submit" value="Check">
+   </form>
+
+   <h2 id="msg"></h2>
+
+   <script>
+     function check(event) {
+        event.preventDefault();
+
+        let str1 = document.getElementById("str1");
+        let str2 = document.getElementById("str2");
+        let msg = document.getElementById("msg");
+
+        if (str1.value.trim() === "") {
+            alert("Enter first string");
+            msg.innerHTML = "";
+            str1.focus();
+            return;
+        }
+
+        if (str2.value.trim() === "") {
+            alert("Enter second string");
+            msg.innerHTML = "";
+            str2.focus();
+            return;
+        }
+
+        let s1 = str1.value.split("").sort().join("");
+        let s2 = str2.value.split("").sort().join("");
+
+        if (s1 === s2)
+            msg.innerHTML = "Strings are anagrams";
+        else
+            msg.innerHTML = "Strings are NOT anagrams";
+     }
+   </script>
+
+  </body>
+</html>
